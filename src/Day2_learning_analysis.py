@@ -13,7 +13,7 @@ from Day3_preprocessing import load_dataset, split_dataset
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
-MODEL_PATH = ROOT_DIR / "models" / "churn_v3.joblib"
+MODEL_PATH = ROOT_DIR / "models" / "churn_comparison_champion.joblib"
 OUTPUT_PATH = ROOT_DIR / "models" / "learning_curve.png"
 
 

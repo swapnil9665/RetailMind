@@ -2,6 +2,7 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
+import sys
 
 from tensorflow import keras
 
@@ -13,13 +14,14 @@ from sklearn.metrics import (
     roc_auc_score
 )
 
-from preprocessing import load_dataset, split_dataset
+from Day3_preprocessing import load_dataset, split_dataset
 
 
 # 1. Project paths
 ROOT_DIR = Path(__file__).resolve().parent.parent
 MODELS_DIR = ROOT_DIR / "models"
-
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 
 # 2. Load dataset and reproduce the same split
 X, y = load_dataset()
@@ -31,11 +33,12 @@ y_test = np.asarray(y_test)
 
 # 3. Load ANN and preprocessing objects
 ann_model = keras.models.load_model(
-    MODELS_DIR / "churn_v5_ann.keras"
+    MODELS_DIR / "day5_churn_ann.keras"
+    
 )
 
 preprocessing_objects = joblib.load(
-    MODELS_DIR / "day5_preprocessing.joblib"
+    MODELS_DIR / "day5_churn_ann_preprocessing.joblib"
 )
 
 feature_engineer = preprocessing_objects["feature_engineer"]
@@ -65,14 +68,14 @@ ann_prob = ann_model.predict(
 ann_pred = (ann_prob >= 0.5).astype(int)
 
 
-# 6. Load Day 4 XGBoost champion
-xgb_model = joblib.load(
+# 6. Load Day 4 Random_Forest champion
+random_forest_model = joblib.load(
     MODELS_DIR / "churn_v4.joblib"
 )
 
-xgb_pred = xgb_model.predict(X_test)
+xgb_pred = random_forest_model.predict(X_test)
 
-xgb_prob = xgb_model.predict_proba(X_test)[:, 1]
+xgb_prob = random_forest_model.predict_proba(X_test)[:, 1]
 
 
 # 7. Evaluation function

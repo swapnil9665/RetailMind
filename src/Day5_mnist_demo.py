@@ -1,7 +1,7 @@
 import tensorflow as tf
 from tensorflow import keras
 from tensorflow.keras import layers
-
+from pathlib import Path
 
 # 1. Load MNIST dataset
 (X_train, y_train), (X_test, y_test) = keras.datasets.mnist.load_data()
@@ -77,8 +77,15 @@ for i, prediction in enumerate(predictions):
         f"Predicted = {predicted_digit}"
     )
 
-
+ROOT_DIR = Path(__file__).resolve().parent.parent
+MODELS_DIR = ROOT_DIR / "models"
+OUTPUT_DIR = ROOT_DIR / "output"
+MODELS_DIR.mkdir(parents=True, exist_ok=True)
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 # 9. Save model
-model.save("models/mnist_demo.keras")
+MODEL_PATH = MODELS_DIR / "day5_mnist_ann.keras"
+OUTPUT_PATH = OUTPUT_DIR / "day5_mnist_results.csv"
+model.save(MODEL_PATH)
+
 
 print("\nMNIST model saved successfully!")
